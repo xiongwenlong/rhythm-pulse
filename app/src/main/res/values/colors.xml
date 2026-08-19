@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Brand Colors -->
+    <color name="rhythmpulse_primary">#FF9C27B0</color>
+    <color name="rhythmpulse_on_primary">#FFFFFFFF</color>
+    <color name="rhythmpulse_primary_container">#FFF3E5F5</color>
+    <color name="rhythmpulse_on_primary_container">#FF4A148C</color>
+
+    <color name="rhythmpulse_secondary">#FF448AFF</color>
+    <color name="rhythmpulse_on_secondary">#FFFFFFFF</color>
+    <color name="rhythmpulse_secondary_container">#FFE3F2FD</color>
+    <color name="rhythmpulse_on_secondary_container">#FF0D47A1</color>
+
+    <color name="rhythmpulse_tertiary">#FFE040FB</color>
+    <color name="rhythmpulse_on_tertiary">#FFFFFFFF</color>
+    <color name="rhythmpulse_tertiary_container">#FFF8BBD0</color>
+    <color name="rhythmpulse_on_tertiary_container">#FF4A148C</color>
+
+    <!-- Surface & Background -->
+    <color name="rhythmpulse_background">#FFFAFAFA</color>
+    <color name="rhythmpulse_on_background">#FF1C1B1F</color>
+    <color name="rhythmpulse_surface">#FFF5F5F5</color>
+    <color name="rhythmpulse_on_surface">#FF1C1B1F</color>
+    <color name="rhythmpulse_surface_variant">#FFE8E8E8</color>
+    <color name="rhythmpulse_on_surface_variant">#FF49454F</color>
+
+    <!-- Outline -->
+    <color name="rhythmpulse_outline">#FF79747E</color>
+    <color name="rhythmpulse_outline_variant">#FFCAC4D0</color>
+
+    <!-- Error -->
+    <color name="rhythmpulse_error">#FFB3261E</color>
+    <color name="rhythmpulse_on_error">#FFFFFFFF</color>
+    <color name="rhythmpulse_error_container">#FFF9DEDC</color>
+    <color name="rhythmpulse_on_error_container">#FF410E0B</color>
+
+    <!-- Dark Theme Colors -->
+    <color name="rhythmpulse_dark_primary">#FF9C27B0</color>
+    <color name="rhythmpulse_dark_on_primary">#FFFFFFFF</color>
+    <color name="rhythmpulse_dark_primary_container">#FF4A148C</color>
+    <color name="rhythmpulse_dark_on_primary_container">#FFE1BEE7</color>
+
+    <color name="rhythmpulse_dark_secondary">#FF2979FF</color>
+    <color name="rhythmpulse_dark_on_secondary">#FFFFFFFF</color>
+    <color name="rhythmpulse_dark_secondary_container">#FF0D47A1</color>
+    <color name="rhythmpulse_dark_on_secondary_container">#FFBBDEFB</color>
+
+    <color name="rhythmpulse_dark_tertiary">#FFE040FB</color>
+    <color name="rhythmpulse_dark_on_tertiary">#FFFFFFFF</color>
+    <color name="rhythmpulse_dark_tertiary_container">#FF4A148C</color>
+    <color name="rhythmpulse_dark_on_tertiary_container">#FFF8BBD0</color>
+
+    <color name="rhythmpulse_dark_background">#FF121212</color>
+    <color name="rhythmpulse_dark_on_background">#FFE6E6E6</color>
+    <color name="rhythmpulse_dark_surface">#FF1E1E1E</color>
+    <color name="rhythmpulse_dark_on_surface">#FFE6E6E6</color>
+    <color name="rhythmpulse_dark_surface_variant">#FF2C2C2C</color>
+    <color name="rhythmpulse_dark_on_surface_variant">#FFB0B0B0</color>
+
+    <color name="rhythmpulse_dark_outline">#FF484848</color>
+    <color name="rhythmpulse_dark_outline_variant">#FF3D3D3D</color>
+
+    <color name="rhythmpulse_dark_error">#FFEF4444</color>
+    <color name="rhythmpulse_dark_on_error">#FFFFFFFF</color>
+    <color name="rhythmpulse_dark_error_container">#FF7F1D1D</color>
+    <color name="rhythmpulse_dark_on_error_container">#FFFECACA</color>
+
+    <!-- Gradient Accents -->
+    <color name="rhythmpulse_accent">#FFE040FB</color>
+    <color name="rhythmpulse_accent_glow">#80E040FB</color>
+    <color name="rhythmpulse_dark_accent">#FFE040FB</color>
+    <color name="rhythmpulse_dark_accent_glow">#80E040FB</color>
+
+    <!-- Elevation Surfaces -->
+    <color name="rhythmpulse_surface_elevation_1">#FFFFFFFF</color>
+    <color name="rhythmpulse_surface_elevation_2">#FFFFFFFF</color>
+    <color name="rhythmpulse_surface_elevation_3">#FFFFFFFF</color>
+
+    <color name="rhythmpulse_dark_surface_elevation_1">#FF242424</color>
+    <color name="rhythmpulse_dark_surface_elevation_2">#FF282828</color>
+    <color name="rhythmpulse_dark_surface_elevation_3">#FF303030</color>
+
+    <!-- Gradient -->
+    <color name="rhythmpulse_gradient_start">#FFE040FB</color>
+    <color name="rhythmpulse_gradient_end">#FF448AFF</color>
+    <color name="rhythmpulse_dark_gradient_start">#FF9C27B0</color>
+    <color name="rhythmpulse_dark_gradient_end">#FF2979FF</color>
+
+    <!-- Legacy support -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+</resources>

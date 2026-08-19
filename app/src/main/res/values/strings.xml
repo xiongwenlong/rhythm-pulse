@@ -1,0 +1,58 @@
+<resources>
+    <string name="app_name">节奏脉冲</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">首页</string>
+    <string name="nav_search">搜索</string>
+    <string name="nav_my">我的</string>
+    <string name="nav_playlist">播放列表</string>
+
+    <!-- Player -->
+    <string name="player_now_playing">正在播放</string>
+    <string name="player_pause">暂停</string>
+    <string name="player_play">播放</string>
+    <string name="player_previous">上一首</string>
+    <string name="player_next">下一首</string>
+    <string name="player_shuffle">随机播放</string>
+    <string name="player_repeat">循环播放</string>
+
+    <!-- Player features -->
+    <string name="player_lyrics">歌词</string>
+    <string name="player_speed">速度</string>
+    <string name="player_favorite">收藏</string>
+    <string name="player_add_to_queue">添加到队列</string>
+    <string name="player_clear_queue">清空队列</string>
+
+    <!-- Home sections -->
+    <string name="home_for_you">为你推荐</string>
+    <string name="home_trending">热门单曲</string>
+    <string name="home_new_releases">最新发行</string>
+    <string name="home_hot_artists">热门艺人</string>
+
+    <!-- Playlist -->
+    <string name="playlist_play_all">播放全部</string>
+    <string name="playlist_shuffle_play">随机播放</string>
+    <string name="playlist_song_count">歌曲数量</string>
+
+    <!-- Queue -->
+    <string name="queue_title">播放队列</string>
+    <string name="queue_up_next">待播放</string>
+    <string name="queue_clear_confirm">确定要清空整个播放队列吗？此操作无法撤销。</string>
+
+    <!-- Search -->
+    <string name="search_hint">搜索音乐</string>
+    <string name="search_recent">最近搜索</string>
+    <string name="search_hot">热门搜索</string>
+    <string name="search_results">搜索结果</string>
+
+    <!-- Error messages -->
+    <string name="error_network">网络错误</string>
+    <string name="error_playback">播放失败</string>
+    <string name="error_loading">加载失败</string>
+
+    <!-- Other -->
+    <string name="common_pull_to_refresh">下拉刷新</string>
+    <string name="common_loading">正在加载</string>
+    <string name="common_no_lyrics">暂无歌词</string>
+    <string name="common_no_songs">暂无歌曲</string>
+</resources>

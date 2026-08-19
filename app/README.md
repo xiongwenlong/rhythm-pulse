@@ -1,4 +1,4 @@
-# 🎵 RhythmPulse（节奏脉冲）
+# RhythmPulse（节奏脉冲）
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9.0-blue.svg)](https://kotlinlang.org/)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-2024.01-brightgreen.svg)](https://developer.android.com/jetpack/compose)
@@ -10,106 +10,106 @@
 
 ---
 
-## ✨ 创新亮点
+## 创新亮点
 
 | 特性 | 描述 |
 |------|------|
-| 🌊 **实时音频波形可视化** | 基于 Canvas 的 64 根动态波形柱条，实时响应播放状态 |
-| 🎨 **专辑封面取色动态主题** | 使用 Palette API 从封面提取主色调，全局动态切换主题色 |
-| 👆 **增强手势交互** | 滑动切歌、长按菜单、拖拽排序、垂直滑动关闭播放器 |
-| 🎵 **后台音频播放** | MediaSessionService 实现前台服务，支持锁屏控制 |
-| 📱 **Material3 设计** | 全新 Material You 设计语言，支持动态取色 |
+| **实时音频波形可视化** | 基于 Canvas 的 64 根动态波形柱条，实时响应播放状态 |
+| **专辑封面取色动态主题** | 使用 Palette API 从封面提取主色调，全局动态切换主题色 |
+| **增强手势交互** | 滑动切歌、长按菜单、拖拽排序、垂直滑动关闭播放器 |
+| **后台音频播放** | MediaSessionService 实现前台服务，支持锁屏控制 |
+| **Material3 设计** | 全新 Material You 设计语言，支持动态取色 |
 
 ---
 
-## 🏗️ 架构设计
+## 架构设计
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    Presentation Layer                        │
-│  (MVVM + Jetpack Compose + Material3)                        │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌────────────────┐  │
-│  │  Home    │ │ Playlist │ │  Player  │ │ Queue / Search │  │
-│  │  Screen  │ │  Screen │ │  Screen  │ │    Screen      │  │
-│  └──────────┘ └──────────┘ └──────────┘ └────────────────┘  │
-│         ↑ ViewModel          ↑ StateFlow                      │
-├─────────────────────────────────────────────────────────────┤
-│                     Domain Layer                              │
-│  ┌─────────────────────────────────────────────────────┐    │
-│  │  UseCases: GetHomeData / PlayTrack / SearchTracks   │    │
-│  └─────────────────────────────────────────────────────┘    │
-│         ↑ Repository Interface                                │
-├─────────────────────────────────────────────────────────────┤
-│                      Data Layer                               │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐    │
-│  │  Remote   │  │  Local   │  │ Repository│  │   DTOs   │    │
-│  │  DataSrc  │  │  DataSrc │  │   Impl   │  │          │    │
-│  └──────────┘  └──────────┘  └──────────┘  └──────────┘    │
-│         ↑ Retrofit / OkHttp    ↑ ExoPlayer                    │
-├─────────────────────────────────────────────────────────────┤
-│                    Framework Layer                            │
-│  ┌──────────────────┐  ┌──────────┐  ┌──────────────────┐   │
-│  │ MediaSessionSvc  │  │  Koin DI  │  │  ExoPlayerManager│   │
-│  └──────────────────┘  └──────────┘  └──────────────────┘   │
-└─────────────────────────────────────────────────────────────┘
++-------------------------------------------------------------+
+|                    Presentation Layer                        |
+|  (MVVM + Jetpack Compose + Material3)                        |
+|  +----------+ +----------+ +----------+ +----------------+  |
+|  |  Home    | | Playlist | |  Player  | | Queue / Search |  |
+|  |  Screen  | |  Screen | |  Screen  | |    Screen      |  |
+|  +----------+ +----------+ +----------+ +----------------+  |
+|         ^ ViewModel          ^ StateFlow                      |
++-------------------------------------------------------------+
+|                     Domain Layer                              |
+|  +-----------------------------------------------------+    |
+|  |  UseCases: GetHomeData / PlayTrack / SearchTracks   |    |
+|  +-----------------------------------------------------+    |
+|         ^ Repository Interface                                |
++-------------------------------------------------------------+
+|                      Data Layer                               |
+|  +----------+  +----------+  +----------+  +----------+    |
+|  |  Remote   |  |  Local   |  | Repository|  |   DTOs   |    |
+|  |  DataSrc  |  |  DataSrc |  |   Impl   |  |          |    |
+|  +----------+  +----------+  +----------+  +----------+    |
+|         ^ Retrofit / OkHttp    ^ ExoPlayer                    |
++-------------------------------------------------------------+
+|                    Framework Layer                            |
+|  +------------------+  +----------+  +------------------+   |
+|  | MediaSessionSvc  |  |  Koin DI  |  |  ExoPlayerManager|   |
+|  +------------------+  +----------+  +------------------+   |
++-------------------------------------------------------------+
 ```
 
 ---
 
-## 📁 项目结构
+## 项目结构
 
 ```
 app/
-├── src/main/
-│   ├── java/com/rhythmpulse/music/
-│   │   ├── domain/                          # 领域层
-│   │   │   ├── model/                       # 实体模型
-│   │   │   │   ├── Track.kt
-│   │   │   │   ├── Playlist.kt
-│   │   │   │   ├── Artist.kt
-│   │   │   │   ├── Album.kt
-│   │   │   │   ├── PlayerState.kt
-│   │   │   │   └── HomeData.kt
-│   │   │   ├── repository/                  # 仓库接口
-│   │   │   │   ├── MusicRepository.kt
-│   │   │   │   └── PlayerRepository.kt
-│   │   │   └── usecase/                     # 用例
-│   │   │       ├── GetHomeDataUseCase.kt
-│   │   │       ├── PlayTrackUseCase.kt
-│   │   │       ├── ControlPlaybackUseCase.kt
-│   │   │       └── ...
-│   │   ├── data/                            # 数据层
-│   │   │   ├── remote/                      # 远程数据源
-│   │   │   │   ├── api/MusicApi.kt
-│   │   │   │   └── dto/                     # 数据传输对象
-│   │   │   ├── local/                       # 本地数据源
-│   │   │   └── repository/                  # 仓库实现
-│   │   ├── framework/                       # 框架层
-│   │   │   ├── service/MusicPlaybackService.kt
-│   │   │   ├── player/ExoPlayerManager.kt
-│   │   │   └── di/KoinModules.kt
-│   │   └── presentation/                    # 表现层
-│   │       ├── theme/                       # 主题配置
-│   │       ├── home/                        # 首页
-│   │       ├── playlist/                    # 歌单页
-│   │       ├── player/                       # 播放页
-│   │       ├── queue/                        # 队列页
-│   │       ├── search/                       # 搜索页
-│   │       └── components/                  # 通用组件
-│   ├── res/                                 # 资源文件
-│   │   ├── values/strings.xml              # 中文字符串
-│   │   ├── values/themes.xml              # 主题定义
-│   │   └── values/colors.xml              # 颜色资源
-│   └── AndroidManifest.xml
-├── docs/
-│   ├── ARCHITECTURE.md                     # 架构说明文档
-│   └── SCAFFOLD_GUIDE.md                   # 脚手架指南
-└── build.gradle.kts
++-- src/main/
+|   +-- java/com/rhythmpulse/music/
+|   |   +-- domain/                          # 领域层
+|   |   |   +-- model/                       # 实体模型
+|   |   |   |   +-- Track.kt
+|   |   |   |   +-- Playlist.kt
+|   |   |   |   +-- Artist.kt
+|   |   |   |   +-- Album.kt
+|   |   |   |   +-- PlayerState.kt
+|   |   |   |   +-- HomeData.kt
+|   |   |   +-- repository/                  # 仓库接口
+|   |   |   |   +-- MusicRepository.kt
+|   |   |   |   +-- PlayerRepository.kt
+|   |   |   +-- usecase/                     # 用例
+|   |   |       +-- GetHomeDataUseCase.kt
+|   |   |       +-- PlayTrackUseCase.kt
+|   |   |       +-- ControlPlaybackUseCase.kt
+|   |   |       +-- ...
+|   |   +-- data/                            # 数据层
+|   |   |   +-- remote/                      # 远程数据源
+|   |   |   |   +-- api/MusicApi.kt
+|   |   |   |   +-- dto/                     # 数据传输对象
+|   |   |   +-- local/                       # 本地数据源
+|   |   |   +-- repository/                  # 仓库实现
+|   |   +-- framework/                       # 框架层
+|   |   |   +-- service/MusicPlaybackService.kt
+|   |   |   +-- player/ExoPlayerManager.kt
+|   |   |   +-- di/KoinModules.kt
+|   |   +-- presentation/                    # 表现层
+|   |       +-- theme/                       # 主题配置
+|   |       +-- home/                        # 首页
+|   |       +-- playlist/                    # 歌单页
+|   |       +-- player/                       # 播放页
+|   |       +-- queue/                        # 队列页
+|   |       +-- search/                       # 搜索页
+|   |       +-- components/                  # 通用组件
+|   +-- res/                                 # 资源文件
+|   |   +-- values/strings.xml              # 中文字符串
+|   |   +-- values/themes.xml              # 主题定义
+|   |   +-- values/colors.xml              # 颜色资源
+|   +-- AndroidManifest.xml
++-- docs/
+|   +-- ARCHITECTURE.md                     # 架构说明文档
+|   +-- SCAFFOLD_GUIDE.md                   # 脚手架指南
++-- build.gradle.kts
 ```
 
 ---
 
-## 🛠️ 技术栈
+## 技术栈
 
 | 类别 | 技术 | 版本 |
 |------|------|------|
@@ -126,46 +126,46 @@ app/
 
 ---
 
-## 📱 功能页面
+## 功能页面
 
 ### 1. 首页发现页
-- 🎯 个性化推荐 Banner 轮播
-- 📊 热门单曲、最新发行、热门艺人
-- ⬇️ 下拉刷新 + Shimmer 加载效果
+- 个性化推荐 Banner 轮播
+- 热门单曲、最新发行、热门艺人
+- 下拉刷新 + Shimmer 加载效果
 
 ### 2. 歌单详情页
-- 🎨 渐变色头部背景
-- 🎵 播放全部 / 随机播放
-- ▶️ 当前播放指示动画
+- 渐变色头部背景
+- 播放全部 / 随机播放
+- 当前播放指示动画
 
 ### 3. 全屏播放页
-- 🌊 **实时波形可视化**（创新）
-- 🎨 **动态主题取色**（创新）
-- 👆 **增强手势控制**（创新）
-- 🔄 专辑封面旋转动画
-- 🎚️ 播放速度调节
+- **实时波形可视化**（创新）
+- **动态主题取色**（创新）
+- **增强手势控制**（创新）
+- 专辑封面旋转动画
+- 播放速度调节
 
 ### 4. 底部迷你播放条
-- ▶️ 播放/暂停控制
-- 📊 进度条显示
-- 🎵 迷你波形指示器
-- 👆 手势展开/切歌
+- 播放/暂停控制
+- 进度条显示
+- 迷你波形指示器
+- 手势展开/切歌
 
 ### 5. 播放队列页
-- ⏱️ 当前播放突出显示
-- 📋 队列列表管理
-- 🗑️ 移除/清空操作
-- ➕ 添加到队列
+- 当前播放突出显示
+- 队列列表管理
+- 移除/清空操作
+- 添加到队列
 
 ### 6. 搜索页面
-- 🔍 实时搜索（300ms 防抖）
-- 📝 最近搜索历史
-- 🔥 热门搜索排行
-- 📊 搜索结果展示
+- 实时搜索（300ms 防抖）
+- 最近搜索历史
+- 热门搜索排行
+- 搜索结果展示
 
 ---
 
-## 🚀 快速开始
+## 快速开始
 
 ### 环境要求
 - Android Studio Hedgehog (2023.1.1) 或更高版本
@@ -181,7 +181,7 @@ git clone <repository-url>
 cd RhythmPulse
 
 # 2. 在 Android Studio 中打开项目
-# File → Open → 选择项目目录
+# File -> Open -> 选择项目目录
 
 # 3. 等待 Gradle 同步完成
 # (首次同步可能需要几分钟)
@@ -190,7 +190,7 @@ cd RhythmPulse
 # (推荐 API 34+ 设备以获得最佳体验)
 
 # 5. 运行项目
-# Run → Run 'app'
+# Run -> Run 'app'
 ```
 
 ### 配置 API 接口
@@ -203,14 +203,14 @@ private const val BASE_URL = "https://api.your-music-service.com/"
 
 ---
 
-## 📖 详细文档
+## 详细文档
 
 - [架构说明文档](docs/ARCHITECTURE.md)
 - [脚手架使用指南](docs/SCAFFOLD_GUIDE.md)
 
 ---
 
-## 🎨 设计说明
+## 设计说明
 
 ### 创新功能实现
 
@@ -250,9 +250,9 @@ Modifier.pointerInput {
     detectDragGestures { change, dragAmount ->
         when {
             // 左右滑动切歌
-            abs(dragAmount.x) > 100 → onSwipeHorizontal()
+            abs(dragAmount.x) > 100 -> onSwipeHorizontal()
             // 垂直下滑关闭
-            dragAmount.y > 150 → onDismiss()
+            dragAmount.y > 150 -> onDismiss()
         }
     }
 }
@@ -260,19 +260,19 @@ Modifier.pointerInput {
 
 ---
 
-## 📄 许可证
+## 许可证
 
 本项目仅供学习和作品集展示使用。
 
 ---
 
-## 👨‍💻 开发者
+## 开发者
 
 RhythmPulse - 创新音乐播放器
 
 ---
 
-## 🔗 相关链接
+## 相关链接
 
 - [Jetpack Compose 文档](https://developer.android.com/jetpack/compose)
 - [Media3 文档](https://developer.android.com/media/platform)

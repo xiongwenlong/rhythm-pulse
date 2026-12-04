@@ -120,13 +120,17 @@ cd rhythm-pulse
 
 ## 界面预览
 
-| 首页发现 | 全屏播放 | 歌单详情 |
-|---------|---------|---------|
-| 首页网格布局展示推荐内容 | 沉浸式播放器，波形可视化 | 歌单列表，专辑封面网格 |
+以下截图均在 Pixel 8a（Android 16）实机运行截取。
 
-| 本地音乐 | 设置页面 | 播放队列 |
-|---------|---------|---------|
-| 扫描设备本地音乐文件 | API 配置和权限管理 | 当前播放列表管理 |
+| 首页发现 | 全屏播放 | 歌单详情 |
+|:---:|:---:|:---:|
+| <img src="screenshots/01_home.png" width="230" /> | <img src="screenshots/02_player.png" width="230" /> | <img src="screenshots/03_playlist.png" width="230" /> |
+| 个性化推荐轮播、为你推荐、热门单曲 | 实时波形、封面取色动态主题、可拖拽进度条 | 渐变色头部、播放全部 / 随机播放 |
+
+| 播放队列 | 搜索 | 设置 |
+|:---:|:---:|:---:|
+| <img src="screenshots/04_queue.png" width="230" /> | <img src="screenshots/05_search.png" width="230" /> | <img src="screenshots/06_settings.png" width="230" /> |
+| 队列展示、拖拽排序、清空队列 | 实时搜索（300ms 防抖）、热门搜索排行 | 双 API 配置、本地音乐扫描 |
 
 ---
 

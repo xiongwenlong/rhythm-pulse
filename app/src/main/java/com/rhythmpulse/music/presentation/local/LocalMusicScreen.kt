@@ -295,7 +295,7 @@ private fun loadLocalMusicTracks(context: Context): List<Track> {
                 val title = it.getString(titleIndex) ?: "未知歌曲"
                 val artist = it.getString(artistIndex) ?: "未知艺术家"
                 val album = it.getString(albumIndex) ?: ""
-                val duration = it.getLong(durationIndex) * 1000
+                val duration = it.getLong(durationIndex)
                 val albumId = it.getLong(albumIdIndex)
 
                 val audioUri = ContentUris.withAppendedId(

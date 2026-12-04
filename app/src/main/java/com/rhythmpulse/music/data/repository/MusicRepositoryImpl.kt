@@ -25,7 +25,7 @@ class MusicRepositoryImpl(
         return try {
             if (id.startsWith("pl_")) {
                 val genre = id.removePrefix("pl_")
-                remoteDataSource.getPlaylist(tag = genre, name = name.ifBlank { genre })
+                remoteDataSource.getPlaylist(tag = genre, name = name)
             } else {
                 remoteDataSource.getTrack(id).let { track ->
                     Playlist(

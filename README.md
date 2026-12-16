@@ -6,7 +6,7 @@
 ![Language](https://img.shields.io/badge/language-Kotlin-orange.svg)
 ![Platform](https://img.shields.io/badge/platform-Android-green.svg)
 ![Architecture](https://img.shields.io/badge/architecture-Clean%20Architecture%20%2B%20MVVM-purple.svg)
-![Android CI](https://github.com/xwl0909/rhythm-pulse/actions/workflows/android-ci.yml/badge.svg)
+![Android CI](https://github.com/xiongwenlong/rhythm-pulse/actions/workflows/android-ci.yml/badge.svg)
 
 ---
 

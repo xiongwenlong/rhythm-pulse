@@ -70,7 +70,6 @@ import com.rhythmpulse.music.presentation.search.SearchScreen
 import com.rhythmpulse.music.presentation.settings.SettingsScreen
 import com.rhythmpulse.music.presentation.theme.RhythmPulseTheme
 import com.rhythmpulse.music.ui.viewmodel.PlayerViewModel
-import org.koin.androidx.compose.KoinAndroidContext
 import org.koin.androidx.compose.koinViewModel
 
 class MainActivity : ComponentActivity() {
@@ -84,10 +83,8 @@ class MainActivity : ComponentActivity() {
         requestNotificationPermissionIfNeeded()
         enableEdgeToEdge()
         setContent {
-            KoinAndroidContext {
-                RhythmPulseTheme {
-                    RhythmPulseApp()
-                }
+            RhythmPulseTheme {
+                RhythmPulseApp()
             }
         }
     }

@@ -10,6 +10,7 @@ import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import com.rhythmpulse.music.domain.model.Track
+import com.rhythmpulse.music.framework.service.MusicPlaybackService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -116,8 +117,15 @@ class ExoPlayerManager(private val context: Context) {
         return MediaItem.fromUri(Uri.parse(track.audioUrl))
     }
 
+    // 播放真正开始后再把 Service 拉成前台服务，保证 MediaSession 有内容可展示，
+    // 同时避免 startForegroundService 后无通知导致的 ANR/崩溃
+    private fun ensurePlaybackService() {
+        runCatching { MusicPlaybackService.start(context) }
+    }
+
     fun play() {
         exoPlayer.playWhenReady = true
+        ensurePlaybackService()
     }
 
     fun pause() {
@@ -168,6 +176,7 @@ class ExoPlayerManager(private val context: Context) {
         exoPlayer.setMediaSource(mediaSource)
         exoPlayer.prepare()
         exoPlayer.playWhenReady = true
+        ensurePlaybackService()
     }
 
     fun playPlaylist(tracks: List<Track>, startIndex: Int = 0) {
@@ -186,6 +195,7 @@ class ExoPlayerManager(private val context: Context) {
         exoPlayer.prepare()
         exoPlayer.seekTo(startIndex, 0)
         exoPlayer.playWhenReady = true
+        ensurePlaybackService()
     }
 
     fun release() {

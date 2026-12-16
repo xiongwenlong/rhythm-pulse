@@ -6,6 +6,7 @@
 ![Language](https://img.shields.io/badge/language-Kotlin-orange.svg)
 ![Platform](https://img.shields.io/badge/platform-Android-green.svg)
 ![Architecture](https://img.shields.io/badge/architecture-Clean%20Architecture%20%2B%20MVVM-purple.svg)
+![Android CI](https://github.com/xwl0909/rhythm-pulse/actions/workflows/android-ci.yml/badge.svg)
 
 ---
 
@@ -31,14 +32,16 @@
 
 | 技术 | 版本 | 用途 |
 |------|------|------|
-| Kotlin | 2.0+ | 主语言 |
-| Jetpack Compose | 1.0+ | UI 构建 |
+| Kotlin | 2.2.10 | 主语言 |
+| Jetpack Compose | BOM 2026.02.01 | UI 构建 |
 | Material3 | - | 设计系统 |
-| Media3 ExoPlayer | 1.8.0 | 音频播放 |
-| Retrofit | 2.9+ | 网络请求 |
-| Koin | 3.5+ | 依赖注入 |
-| Coil | 2.5+ | 图片加载 |
-| Palette | - | 颜色提取 |
+| Media3 ExoPlayer | 1.8.0 | 音频播放与 MediaSession |
+| Retrofit | 2.11.0 | 网络请求 |
+| Koin | 4.2.2 | 依赖注入 |
+| Coil | 2.7.0 | 图片加载 |
+| Palette | 1.0.0 | 颜色提取 |
+| AGP / Gradle | 9.2.1 / 9.4.1 | 构建工具链 |
+| compileSdk / minSdk | 36 / 24 | Android 版本覆盖 |
 
 ---
 
@@ -87,10 +90,10 @@ app/
 
 ### 环境要求
 
-- Android Studio Hedgehog 或更高版本
+- Android Studio 最新稳定版（需支持 AGP 9.2）
 - JDK 17
-- Android SDK 34
-- Gradle 8.0+
+- Android SDK 36（compileSdk 36，minSdk 24）
+- Gradle 9.4.1（仓库已内置 wrapper，无需手动安装）
 
 ### 安装步骤
 
@@ -212,6 +215,43 @@ val appModule = module {
 }
 ```
 
+### 波形可视化实现
+
+`WaveformVisualizer`（[FullPlayerScreen.kt](app/src/main/java/com/rhythmpulse/music/presentation/player/FullPlayerScreen.kt)）刻意没有走「音频采样 + FFT」的重方案，原因和做法如下：
+
+- **数据源**：不使用 `Visualizer` API 抓取 PCM 数据，也不做 FFT。理由是该 API 在 Android 9+ 限制前台应用、部分机型需要 `RECORD_AUDIO` 权限，且需要在音频线程持续回调，收益与复杂度不匹配。
+- **采样**：波形由 64 个柱子组成，高度由两路正弦叠加合成——基波 `sin(phase + t·2π)` 加三次谐波 `0.3·sin(2.7·phase + t·3π)`，`phase` 沿 X 轴递增，`t` 由 `rememberInfiniteTransition` 每 1 秒推进一轮，暂停时整体幅度缩放到 30%。
+- **渲染**：单个 Compose `Canvas` 一次性 drawRoundRect 64 次，进度条左侧用主色、右侧用背景色区分已播放/未播放，没有为每个柱子创建 Composable，避免重组开销；绘制复杂度 O(barCount)，与音频时长无关。
+- **取舍**：这是「好看且零成本」的动效，不是音频频谱的忠实还原 —— 若需要真实频谱，规划中的做法是通过 `Visualizer` 输出字节数组后做精简 FFT，再下采样到柱状图。
+
+### 后台播放
+
+- 播放器实例由 Koin 以 `single { ExoPlayerManager(androidContext()) }` 持有，`MusicPlaybackService`（继承 `MediaSessionService`）复用同一 `ExoPlayer` 构建 `MediaSession`，因此 UI 与通知栏操作的是同一个播放器，不存在两份播放状态。
+- 清单中已声明 `android:foregroundServiceType="mediaPlayback"`，并申请 `FOREGROUND_SERVICE`、`FOREGROUND_SERVICE_MEDIA_PLAYBACK`、`WAKE_LOCK`、`POST_NOTIFICATIONS` 权限。
+- 播放真正开始后（`playTrack` / `playPlaylist` 中 `playWhenReady = true` 之后）才调用 `MusicPlaybackService.start()`，保证服务转前台时 MediaSession 已有内容可展示，避免 `startForegroundService` 无通知导致的崩溃。
+- 通知权限在 `MainActivity` 启动时按 Android 13+ 规则动态申请；音频焦点丢失（来电、其他应用播放）时自动暂停，恢复后不会抢回焦点。
+- 已知边界：应用被系统回收或用户手动划掉任务后，服务随之销毁，播放终止；未做「播放中常驻通知不可划掉」的特殊处理。
+
+### 错误处理链路
+
+网络异常不会静默失败，链路是：
+
+```
+Retrofit/OkHttp 抛异常（超时、断网、HTTP 非 2xx）
+  → MusicRemoteDataSource / Repository 内 try-catch，失败降级到本地 mock 数据或向上抛出
+  → UseCase 包装为 Result.failure（emit 放在 try/catch 之外，避免下游取消时二次 emit）
+  → ViewModel 映射为 UiState.Error
+  → 页面渲染错误文案 + 「重试」按钮，可重新触发用例
+```
+
+---
+
+## 测试与 CI
+
+- **单元测试**：`app/src/test/` 下共 16 个用例，覆盖 `PlayerState` 的默认值与相等性、单曲/歌单播放入参透传、播放控制透传、状态订阅，以及三个查询用例的成功与失败分支（失败断言 `Result.failure` 而不抛异常）。测试使用手写 Fake 替身，不依赖 Android 运行时与 ExoPlayer。
+- **运行方式**：`./gradlew :app:testDebugUnitTest`
+- **CI**：[.github/workflows/android-ci.yml](.github/workflows/android-ci.yml) 在 push / PR 时依次执行单元测试与 `assembleDebug`，并归档测试报告与 APK 产物。
+
 ---
 
 ## 开发规范
@@ -253,6 +293,23 @@ docs: 更新 README 项目说明
 3. 提交更改 (`git commit -m 'feat: 添加某个功能'`)
 4. 推送到分支 (`git push origin feature/amazing-feature`)
 5. 创建 Pull Request
+
+分支策略：
+
+- `main` 始终保证可构建、单测通过，只接受 PR 合入，不直接提交
+- 新功能走 `feature/<简述>`，缺陷修复走 `fix/<简述>`，文档改动走 `docs/<简述>`
+- PR 需通过 CI（单元测试 + `assembleDebug`）才可合入
+
+---
+
+## 已知限制
+
+- **无离线缓存**：在线歌曲不做音频与元数据落盘缓存，断网时只能播放本地音乐；播放列表每次进入页面重新请求。
+- **无账号与云同步**：收藏、播放列表只存在本机，没有登录体系，换设备不会同步。
+- **强依赖第三方 API**：在线数据来自 iTunes Search API（30 秒预览）与 Jamendo（完整曲目），对方限流、改协议或下架曲目时会直接影响可用性；Jamendo 需要用户自备 Client ID。
+- **波形是动效而非真实频谱**：详见上文「波形可视化实现」。
+- **仅 16 个领域层单测**：没有 ViewModel 与 Compose UI 测试，也没有截图测试；UI 层改动依赖手动回归。
+- **未适配平板与大屏**：布局按手机竖屏设计，横屏与大屏仅保证不崩，未做多栏适配。
 
 ---
 

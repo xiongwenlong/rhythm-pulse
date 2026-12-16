@@ -9,12 +9,13 @@ class GetPlaylistDetailUseCase(
     private val musicRepository: MusicRepository
 ) {
 
+    // 同 GetHomeDataUseCase：emit 放在 try/catch 外，避免取消异常被当成业务异常再 emit
     operator fun invoke(playlistId: String, playlistName: String = ""): Flow<Result<Playlist>> = flow {
-        try {
-            val playlist = musicRepository.getPlaylist(playlistId, playlistName)
-            emit(Result.success(playlist))
+        val result = try {
+            Result.success(musicRepository.getPlaylist(playlistId, playlistName))
         } catch (e: Exception) {
-            emit(Result.failure(e))
+            Result.failure(e)
         }
+        emit(result)
     }
 }

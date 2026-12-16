@@ -9,12 +9,13 @@ class SearchTracksUseCase(
     private val musicRepository: MusicRepository
 ) {
 
+    // 同 GetHomeDataUseCase：emit 放在 try/catch 外，保证取消时不会二次 emit
     operator fun invoke(query: String): Flow<Result<List<Track>>> = flow {
-        try {
-            val tracks = musicRepository.searchTracks(query)
-            emit(Result.success(tracks))
+        val result = try {
+            Result.success(musicRepository.searchTracks(query))
         } catch (e: Exception) {
-            emit(Result.failure(e))
+            Result.failure(e)
         }
+        emit(result)
     }
 }

@@ -9,12 +9,14 @@ class GetHomeDataUseCase(
     private val musicRepository: MusicRepository
 ) {
 
+    // emit 必须放在 try/catch 之外：下游取消时 emit 会抛 AbortFlowException，
+    // 若在 catch 中再次 emit 会破坏 Flow 的异常透明性并导致崩溃
     operator fun invoke(): Flow<Result<HomeData>> = flow {
-        try {
-            val data = musicRepository.getHomeData()
-            emit(Result.success(data))
+        val result = try {
+            Result.success(musicRepository.getHomeData())
         } catch (e: Exception) {
-            emit(Result.failure(e))
+            Result.failure(e)
         }
+        emit(result)
     }
 }

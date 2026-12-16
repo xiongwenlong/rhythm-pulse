@@ -156,18 +156,6 @@ class MusicRemoteDataSource(
 
     private fun displayNameOf(tag: String): String = tagDisplayNames[tag] ?: tag
 
-    private val tagDisplayNames = mapOf(
-        "pop" to "流行热歌",
-        "rock" to "摇滚经典",
-        "electronic" to "电子节拍",
-        "jazz" to "爵士风情",
-        "hip-hop" to "嘻哈街区",
-        "hip hop" to "嘻哈街区",
-        "classical" to "古典之声"
-    )
-
-    private fun displayNameOf(tag: String): String = tagDisplayNames[tag] ?: tag
-
     suspend fun getPlaylist(tag: String, name: String): Playlist {
         return if (useJamendo()) {
             val tracks = try {
